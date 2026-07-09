@@ -7,6 +7,8 @@
         xmlns:vm="clr-namespace:FastClipboardNew.ViewModels"
         xmlns:conv="clr-namespace:FastClipboardNew.Converters"
         mc:Ignorable="d"
+        Title="Fast Clipboard"
+        Icon="icon.ico"
         WindowStyle="None"
         AllowsTransparency="True"
         ResizeMode="CanResizeWithGrip"
