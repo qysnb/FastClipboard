@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.tmp
+*.temp
+.vscode/
+*.DotSettings.user
+.opencode/node_modules/
+.opencode/package-lock.json

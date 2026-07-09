@@ -1,0 +1,151 @@
+﻿<Window x:Class="FastClipboardNew.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FastClipboardNew"
+        xmlns:vm="clr-namespace:FastClipboardNew.ViewModels"
+        xmlns:conv="clr-namespace:FastClipboardNew.Converters"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="CanResizeWithGrip"
+        Background="Transparent"
+        MinWidth="180" MinHeight="200"
+        Width="280" Height="500"
+        WindowStartupLocation="Manual"
+        Topmost="{Binding Settings.IsAlwaysOnTop}">
+
+    <Window.Resources>
+        <conv:InverseBoolConverter x:Key="InverseBool"/>
+        <conv:TruncateTextConverter x:Key="TruncateText"/>
+        <conv:GreaterThanOneConverter x:Key="GreaterThanOne"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BackgroundBrush}" CornerRadius="8"
+            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
+                    CornerRadius="8,8,0,0" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid Margin="12,0">
+                    <TextBlock Text="快速剪贴板" Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="12" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Style="{StaticResource IconButtonStyle}"
+                                Content="─" FontSize="14" FontWeight="Bold"
+                                Click="MinimizeButton_Click"/>
+                        <Button x:Name="GearButton" Style="{StaticResource IconButtonStyle}"
+                                Content="⚙" FontSize="14"
+                                Click="GearButton_Click"/>
+                        <Button Style="{StaticResource IconButtonStyle}"
+                                Content="✕" FontSize="14"
+                                Click="CloseButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Block List -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                          PanningMode="VerticalOnly">
+                <ItemsControl x:Name="BlockList" ItemsSource="{Binding Blocks}"
+                              Margin="8,4,8,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="6"
+                                    Padding="8" Margin="0,0,0,6"
+                                    Cursor="Hand">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Header: index + buttons -->
+                                    <Grid Grid.Row="0" Margin="0,0,0,4">
+                                        <TextBlock Text="{Binding Index, StringFormat='剪贴块 #{0}'}"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   FontSize="11" VerticalAlignment="Center"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Button Content="×" Style="{StaticResource IconButtonStyle}"
+                                                    Foreground="{StaticResource DangerBrush}"
+                                                    Command="{Binding DataContext.DeleteBlockCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Visibility="{Binding DataContext.Blocks.Count, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource GreaterThanOne}}"/>
+                                            <Button Content="↑" Style="{StaticResource IconButtonStyle}"
+                                                    Command="{Binding DataContext.MoveBlockUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <Button Content="↓" Style="{StaticResource IconButtonStyle}"
+                                                    Command="{Binding DataContext.MoveBlockDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Content area -->
+                                    <Grid Grid.Row="1">
+                                        <!-- Read-only display -->
+                                        <TextBlock TextWrapping="Wrap"
+                                                   Foreground="{Binding DataContext.Settings.FontColor, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource ColorStringConverter}}"
+                                                   FontFamily="{Binding DataContext.Settings.FontFamily, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                   FontSize="{Binding DataContext.Settings.FontSize, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                   Visibility="{Binding IsEditing, Converter={StaticResource InverseBool}}">
+                                            <TextBlock.Text>
+                                                <MultiBinding Converter="{StaticResource TruncateText}">
+                                                    <Binding Path="Content"/>
+                                                    <Binding Path="IsExpanded"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+
+                                        <!-- Edit mode -->
+                                        <TextBox Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}"
+                                                 TextWrapping="Wrap"
+                                                 AcceptsReturn="True"
+                                                 LostFocus="BlockTextBox_LostFocus"
+                                                 PreviewKeyDown="BlockTextBox_PreviewKeyDown"
+                                                 Background="{StaticResource SurfaceHoverBrush}"
+                                                 Foreground="{StaticResource TextPrimaryBrush}"
+                                                 BorderBrush="{StaticResource AccentBrush}"
+                                                 BorderThickness="1"
+                                                 CaretBrush="{StaticResource TextPrimaryBrush}"
+                                                 FontFamily="{Binding DataContext.Settings.FontFamily, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                 FontSize="{Binding DataContext.Settings.FontSize, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                 Visibility="{Binding IsEditing, Converter={StaticResource BoolToVis}}"/>
+                                    </Grid>
+                                </Grid>
+
+                                <Border.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick"
+                                                  Command="{Binding DataContext.HandleBlockClickCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                  CommandParameter="{Binding}"/>
+                                </Border.InputBindings>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Add Button -->
+            <Button Grid.Row="2" Content="+ 添加剪贴块" Style="{StaticResource AddButtonStyle}"
+                    Margin="8,4,8,8"
+                    Command="{Binding AddBlockCommand}"/>
+
+            <!-- Settings Panel Overlay -->
+            <Grid x:Name="SettingsOverlay" Grid.RowSpan="3" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="280"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="#80000000" MouseLeftButtonDown="Overlay_MouseLeftButtonDown"/>
+                <!-- Settings panel content will be loaded in code-behind -->
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
