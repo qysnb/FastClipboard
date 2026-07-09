@@ -23,5 +23,5 @@ public partial class AppSettings : ObservableObject
     private double _fontSize = 14;
 
     [ObservableProperty]
-    private string _fontColor = "#D4D4DC";
+    private string _fontColor = "#000000";
 }

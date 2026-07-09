@@ -79,6 +79,10 @@
                                                     Command="{Binding DataContext.DeleteBlockCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}"
                                                     Visibility="{Binding DataContext.Blocks.Count, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource GreaterThanOne}}"/>
+                                            <Button Content="✎" Style="{StaticResource IconButtonStyle}"
+                                                    Foreground="{StaticResource AccentBrush}"
+                                                    Command="{Binding DataContext.EditBlockCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
                                             <Button Content="↑" Style="{StaticResource IconButtonStyle}"
                                                     Command="{Binding DataContext.MoveBlockUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}"/>
@@ -140,8 +144,8 @@
             <!-- Settings Panel Overlay -->
             <Grid x:Name="SettingsOverlay" Grid.RowSpan="3" Visibility="Collapsed">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="280"/>
+                    <ColumnDefinition Width="*" MinWidth="40"/>
+                    <ColumnDefinition Width="*" MinWidth="200" MaxWidth="300"/>
                 </Grid.ColumnDefinitions>
                 <Border Grid.Column="0" Background="#80000000" MouseLeftButtonDown="Overlay_MouseLeftButtonDown"/>
                 <!-- Settings panel content will be loaded in code-behind -->

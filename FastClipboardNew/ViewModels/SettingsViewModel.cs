@@ -48,7 +48,7 @@ public partial class SettingsViewModel : ObservableObject
         Settings.FastPasteEnabled = true;
         Settings.FontFamily = "Consolas";
         Settings.FontSize = 14;
-        Settings.FontColor = "#D4D4DC";
+        Settings.FontColor = "#000000";
 
         var oldCount = Settings.BlockCount;
         Settings.BlockCount = 5;

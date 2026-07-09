@@ -10,7 +10,10 @@ public static class ClipboardService
 
         try
         {
-            Clipboard.SetText(text, TextDataFormat.Text);
+            var dataObj = new DataObject();
+            dataObj.SetText(text, TextDataFormat.UnicodeText);
+            dataObj.SetText(text, TextDataFormat.Text);
+            Clipboard.SetDataObject(dataObj, copy: true);
         }
         catch
         {
@@ -22,10 +25,16 @@ public static class ClipboardService
     {
         try
         {
-            if (!Clipboard.ContainsText(TextDataFormat.Text))
-                return null;
+            var dataObj = Clipboard.GetDataObject();
+            if (dataObj == null) return null;
 
-            return Clipboard.GetText(TextDataFormat.Text);
+            if (dataObj.GetDataPresent(DataFormats.UnicodeText))
+                return (string?)dataObj.GetData(DataFormats.UnicodeText);
+
+            if (dataObj.GetDataPresent(DataFormats.Text))
+                return (string?)dataObj.GetData(DataFormats.Text);
+
+            return null;
         }
         catch
         {
@@ -37,7 +46,8 @@ public static class ClipboardService
     {
         try
         {
-            return Clipboard.ContainsText(TextDataFormat.Text);
+            return Clipboard.ContainsText(TextDataFormat.UnicodeText)
+                || Clipboard.ContainsText(TextDataFormat.Text);
         }
         catch
         {

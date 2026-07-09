@@ -5,15 +5,15 @@
              Startup="Application_Startup">
     <Application.Resources>
         <views:ColorStringConverter x:Key="ColorStringConverter"/> 
-        <SolidColorBrush x:Key="BackgroundBrush" Color="#1E1E2E"/>
-        <SolidColorBrush x:Key="SurfaceBrush" Color="#2A2A3C"/>
-        <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#35354A"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#3E3E55"/>
-        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#D4D4DC"/>
-        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#8888A0"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#7C8EE4"/>
-        <SolidColorBrush x:Key="DangerBrush" Color="#E0556A"/>
-        <SolidColorBrush x:Key="ButtonHoverBrush" Color="#4A4A60"/>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#F0F0F0"/>
+        <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#E0E0E0"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#D0D0D0"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1A1A1A"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#666666"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#4A6CF7"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#E04050"/>
+        <SolidColorBrush x:Key="ButtonHoverBrush" Color="#E5E5E5"/>
 
         <Style TargetType="ScrollViewer">
             <Setter Property="Background" Value="Transparent"/>
@@ -75,9 +75,9 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
-                        <Border x:Name="border" Background="#3A3A50" CornerRadius="10"
+                        <Border x:Name="border" Background="#C0C0C0" CornerRadius="10"
                                 Width="44" Height="22" Padding="2">
-                            <Border x:Name="thumb" Background="#8888A0" CornerRadius="8"
+                            <Border x:Name="thumb" Background="#666666" CornerRadius="8"
                                     Width="18" Height="18" HorizontalAlignment="Left"/>
                         </Border>
                         <ControlTemplate.Triggers>

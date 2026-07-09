@@ -81,6 +81,12 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void EditBlock(ClipBlock block)
+    {
+        EnterEditMode(block);
+    }
+
+    [RelayCommand]
     private void HandleBlockClick(ClipBlock block)
     {
         if (block.IsEditing) return;

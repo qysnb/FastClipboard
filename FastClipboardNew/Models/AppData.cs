@@ -41,5 +41,5 @@ public class SettingsData
     public double FontSize { get; set; } = 14;
 
     [JsonPropertyName("fontColor")]
-    public string FontColor { get; set; } = "#D4D4DC";
+    public string FontColor { get; set; } = "#000000";
 }
